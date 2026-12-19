@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <title>Aura</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Menu fixo -->
+    <header class="menu">
+        <div class="wrap">
+
+            <a class="logo" href="#" aria-label="Aura – início">
+                Aura
+                <svg class="folha" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M9 35 Q17 22 31 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M15 27 C8 25 6 19 7 14 C13 15 17 20 15 27 Z" fill="currentColor" />
+                    <path d="M19 21 C26 22 30 19 32 14 C26 12 20 15 19 21 Z" fill="currentColor" />
+                    <path d="M24 14 C19 11 18 6 19 2 C25 4 27 9 24 14 Z" fill="currentColor" />
+                    <path d="M31 7 C33 11 36 12 38 11 C37 7 34 5 31 7 Z" fill="currentColor" />
+                </svg>
+            </a>
+
+            <nav>
+                <a href="#historia">Sobre Nós</a>
+                <a href="#sucos">Sabores</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <div class="hr">
+                <button class="cart" id="abrirCarrinho" aria-label="Abrir carrinho">🛒<b id="n">0</b></button>
+                <a class="btn" href="#favoritos">Fazer pedido</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Carrinho (painel lateral) -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="carrinho" id="carrinho" aria-label="Carrinho de compras" aria-hidden="true">
+        <div class="car-topo">
+            <h3>Seu carrinho</h3>
+            <button id="fecharCarrinho" aria-label="Fechar carrinho">✕</button>
+        </div>
+
+        <ul class="car-lista" id="listaCarrinho"></ul>
+        <p class="car-vazio" id="carVazio">Seu carrinho está vazio.</p>
+
+        <div class="car-rodape">
+            <div class="car-total"><span>Total</span><strong id="totalCarrinho">R$ 0,00</strong></div>
+            <button class="btn" id="finalizar">Finalizar pedido</button>
+        </div>
+    </aside>
+
+    <!-- Banner -->
+    <section class="topo">
+        <div class="wrap">
+            <main class="hero">
+                <div class="titulo">
+                    <h1>O sabor<br> da natureza.</h1>
+                    <p>Frutas, cores e sabores que transformam cada gole em uma boa escolha.</p>
+                    <a class="btn" href="#sucos">Ver sabores</a>
+                </div>
+                <img class="banner" src="assets/banner.png" alt="Caixinhas de suco Aura">
+            </main>
+        </div>
+    </section>
+
+    <!-- Sobre nós -->
+    <section id="historia" class="story">
+        <div class="sobreNos">
+            <div>
+                <span class="tag">NOSSA HISTÓRIA</span>
+                <h2>Onde tudo<br>começou.</h2>
+                <p>Desde 2019, acreditamos que bons sabores começam na escolha dos ingredientes. Foi assim que nasceu a Aura: da vontade de explorar combinações, valorizar cada fruta e levar mais cor ao dia a dia. Cada receita tem sua própria identidade, com sabores que merecem ser apreciados.</p>
+            </div>
+
+            <div class="polas">
+                <div class="pola"><img src="assets/interiordaloja.jpg" alt="Interior da loja Aura"></div>
+                <div class="pola"><img src="assets/sucoemdestaque.jpg" alt="Suco em destaque"></div>
+                <div class="pola"><img src="assets/gerentesuco.jpg" alt="Preparando o suco"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nossos sucos -->
+    <section id="sucos" class="explore">
+        <div class="opcoesSucos">
+            <span class="opcoesTexto">CONHEÇA OS NOSSOS</span>
+            <h2>Sabores</h2>
+            <p>Escolha o seu favorito entre as nossas opções refrescantes.</p>
+        </div>
+
+        <div class="opcoesLista">
+            <div class="setas">
+                <button id="prev" aria-label="Anterior">←</button>
+                <button id="next" aria-label="Próximo">→</button>
+            </div>
+
+            <div class="cards" id="cards">
+                <a class="card" href="#favoritos" style="--cor:#ef8a8f">
+                    <img src="assets/morango.jpg" alt="Suco de morango">
+                    <span>Morango</span><i>→</i>
+                </a>
+
+                <a class="card" href="#favoritos" style="--cor:#f4d36b">
+                    <img src="assets/maracuja.jpg" alt="Suco de maracujá">
+                    <span>Maracujá</span><i>→</i>
+                </a>
+
+                <a class="card" href="#favoritos" style="--cor:#a98bc7">
+                    <img src="assets/uva.jpg" alt="Suco de uva">
+                    <span>Uva</span><i>→</i>
+                </a>
+
+                <a class="card" href="#favoritos" style="--cor:#f5a98a">
+                    <img src="assets/pessego.jpg" alt="Suco de pêssego">
+                    <span>Pêssego</span><i>→</i>
+                </a>
+
+                <a class="card" href="#favoritos" style="--cor:#c58a5c">
+                    <img src="assets/tamarindo.jpg" alt="Suco de tamarindo">
+                    <span>Tamarindo</span><i>→</i>
+                </a>
+
+                <a class="card" href="#favoritos" style="--cor:#f2d15b">
+                    <img src="assets/abacaxi.jpg" alt="Suco de abacaxi">
+                    <span>Abacaxi</span><i>→</i>
+                </a>
+
+                <a class="card" href="#favoritos" style="--cor:#f08a9b">
+                    <img src="assets/melancia.jpg" alt="Suco de melancia">
+                    <span>Melancia</span><i>→</i>
+                </a>
+
+                <a class="card" href="#favoritos" style="--cor:#b9d9a8">
+                    <img src="assets/tdsossucos.jpg" alt="Todos os sucos Aura">
+                    <span>Nossos<br>Sucos</span><i>→</i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favoritos -->
+    <section id="favoritos" class="fav">
+        <div class="wrap grid">
+            <div>
+                <h2>Favoritos dos clientes</h2>
+                <p>Escolhas refrescantes e amadas por muita gente.</p>
+                <a class="btn light" href="#sucos">Ver todos</a>
+            </div>
+
+            <div class="item">
+                <img src="assets/melanciaehortela.jpg" alt="Suco Melancia com hortelã">
+                <h3>Melancia e hortelã</h3>
+                <small>Hidratação e ajuda na digestão</small>
+                <span class="price">R$ 14,90</span>
+                <button class="btn light add" data-nome="Melancia e hortelã" data-preco="14.90">Adicionar</button>
+            </div>
+
+            <div class="item">
+                <img src="assets/laranjaemamao.jpg" alt="Suco Laranja e mamão">
+                <h3>Laranja e mamão</h3>
+                <small>Fortalecimento da imunidade</small>
+                <span class="price">R$ 15,90</span>
+                <button class="btn light add" data-nome="Laranja e mamão" data-preco="15.90">Adicionar</button>
+            </div>
+
+            <div class="item">
+                <img src="assets/maracujaemanga.jpg" alt="Suco Maracujá e manga">
+                <h3>Maracujá e manga</h3>
+                <small>Favorece o relaxamento</small>
+                <span class="price">R$ 13,90</span>
+                <button class="btn light add" data-nome="Maracujá e manga" data-preco="13.90">Adicionar</button>
+            </div>
+
+            <div class="item">
+                <img src="assets/mixfrutas.jpg" alt="Suco Mix de frutas vermelhas">
+                <h3>Mix de frutas vermelhas</h3>
+                <small>Cuida da saúde da pele e do coração</small>
+                <span class="price">R$ 20,90</span>
+                <button class="btn light add" data-nome="Mix de frutas vermelhas" data-preco="20.90">Adicionar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato (sem links por enquanto: dados de exemplo) -->
+    <section id="contato" class="contato">
+        <div class="contato-topo">
+            <span class="tag">CONTATO</span>
+            <h2>Fale com a gente</h2>
+            <p>Escolha um canal e converse com a gente.</p>
+        </div>
+
+        <div class="canais">
+            <div class="canal">
+                <div class="canal-icone foto">
+                    <img src="assets/perfil.jpg" alt="Foto de perfil Instagram">
+                </div>
+                <h3>Instagram</h3>
+                <small>Siga e acompanhe as novidades</small>
+                <span>@usuarioaurasucos</span>
+            </div>
+
+            <div class="canal">
+                <div class="canal-icone foto">
+                    <img src="assets/perfil2.jpg" alt="Foto de perfil WhatsApp">
+                </div>
+                <h3>WhatsApp</h3>
+                <small>Faça seu pedido ou tire dúvidas</small>
+                <span>(00) 00000-0000</span>
+            </div>
+
+            <div class="canal">
+                <div class="canal-icone foto">
+                    <img src="assets/perfil3.jpg" alt="Foto de perfil E-mail">
+                </div>
+                <h3>E-mail</h3>
+                <small>Para parcerias e outros assuntos</small>
+                <span>contato@exemplo.com.br</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="wrap">
+            <div class="frow">
+                <nav>
+                    <a href="#sucos">Opções de Sucos</a>
+                    <a href="#historia">Sobre</a>
+                    <a href="#favoritos">Os mais vendidos</a>
+                    <a href="#contato">Contato</a>
+                </nav>
+            </div>
+
+            <div class="copy">
+                <span>© 2026 · Site desenvolvido por Jheniffer Vitória Evangelista</span>
+                <span>Política de privacidade · Termos e condições</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

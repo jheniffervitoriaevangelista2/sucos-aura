@@ -1,0 +1,979 @@
+:root {
+    --bg: #fbefdc;
+    --ink: #1f2a1a;
+    --dark: #1f2a1a;
+    --on-dark: #fbefdc;
+    --card: #fff6e8;
+    --acc: #e8832a;
+    --green: #8fb339;
+    --muted: #5c5a4a;
+    --line: #e6d3b3;
+    box-sizing: border-box;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #151b12;
+        --ink: #f6e8d0;
+        --dark: #0d120b;
+        --on-dark: #f6e8d0;
+        --card: #1f281b;
+        --muted: #b9b39c;
+        --line: #33402d;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #151b12;
+    --ink: #f6e8d0;
+    --dark: #0d120b;
+    --on-dark: #f6e8d0;
+    --card: #1f281b;
+    --muted: #b9b39c;
+    --line: #33402d;
+}
+
+html {
+    scroll-padding-top: 90px;
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 'DM Sans', system-ui, sans-serif;
+}
+
+body.travado {
+    overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+.wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+/* ---------- Cores das seções ---------- */
+
+/* Seções PRETAS: banner, sucos e contato */
+.topo,
+.explore,
+.contato {
+    --fundo: #0f150d;
+    --ink: #fbefdc;
+    --muted: #c3bca3;
+    --line: rgba(251, 239, 220, .22);
+    --card: #1a2216;
+    background: var(--fundo);
+    color: var(--ink);
+}
+
+/* Seções VERDE CLARO: nossa história, favoritos e rodapé */
+.story,
+.fav,
+footer {
+    --fundo: #dce4d2;
+    --ink: #1f2a1a;
+    --muted: #4f5a45;
+    --line: rgba(31, 42, 26, .2);
+    --card: #eef2e8;
+    background: var(--fundo);
+    color: var(--ink);
+}
+
+/* Sucos e contato são centralizados: esticam o fundo até as bordas da tela */
+.explore,
+.contato {
+    box-shadow: 0 0 0 100vmax var(--fundo);
+    clip-path: inset(0 -100vmax);
+}
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    cursor: pointer;
+    font: 700 .9rem 'DM Sans', sans-serif;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--dark);
+    color: var(--on-dark);
+    transition: .2s;
+}
+
+.btn.light {
+    background: var(--on-dark);
+    color: #1f2a1a;
+}
+
+.btn:hover {
+    background: var(--acc);
+    color: #fff;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--acc);
+    outline-offset: 3px;
+}
+
+/* ---------- Menu fixo ---------- */
+.menu {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0f150d;
+    color: #fbefdc;
+    padding-top: env(safe-area-inset-top, 0px);
+    transition: box-shadow .25s;
+}
+
+.menu.rolou {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+}
+
+.menu .wrap {
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.logo {
+    font-size: 2.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -.02em;
+}
+
+.folha {
+    width: 34px;
+    height: 34px;
+    color: var(--green);
+    flex-shrink: 0;
+}
+
+.menu nav {
+    display: flex;
+    gap: 30px;
+    font-size: .98rem;
+    font-weight: 500;
+    justify-self: center;
+}
+
+.menu nav a:hover {
+    color: var(--acc);
+}
+
+.menu .btn {
+    background: #1b2118;
+    color: #fbefdc;
+}
+
+.menu .btn:hover {
+    background: var(--acc);
+    color: #fff;
+}
+
+.hr {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-self: end;
+}
+
+.cart {
+    position: relative;
+    font-size: 1.3rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: #fbefdc;
+}
+
+.cart b {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: var(--acc);
+    color: #fff;
+    font: 700 .65rem sans-serif;
+    border-radius: 50%;
+    width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+}
+
+/* ---------- Carrinho (painel lateral) ---------- */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    z-index: 200;
+}
+
+.overlay.aberto {
+    opacity: 1;
+    visibility: visible;
+}
+
+.carrinho {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(400px, 100%);
+    background: var(--bg);
+    color: var(--ink);
+    z-index: 210;
+    display: flex;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, .3);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .3s, visibility .3s;
+}
+
+.carrinho.aberto {
+    transform: none;
+    visibility: visible;
+}
+
+.car-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.car-topo h3 {
+    font-size: 1.6rem;
+}
+
+.car-topo button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.car-topo button:hover {
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.car-lista {
+    list-style: none;
+    margin: 0;
+    padding: 8px 24px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.car-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.car-item strong {
+    display: block;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.1rem;
+}
+
+.car-item small {
+    color: var(--muted);
+}
+
+.car-qtd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.car-qtd button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.car-qtd button:hover {
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.car-qtd .remover {
+    border: 0;
+    font-size: 1.1rem;
+}
+
+.car-vazio {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 24px;
+    margin: 0;
+}
+
+.car-lista:not(:empty) + .car-vazio {
+    display: none;
+}
+
+.car-rodape {
+    padding: 20px 24px 24px;
+    border-top: 1px solid var(--line);
+}
+
+.car-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+}
+
+.car-total strong {
+    font: 600 1.6rem 'Fraunces', Georgia, serif;
+}
+
+.car-rodape .btn {
+    width: 100%;
+    padding: 14px 22px;
+}
+
+.car-rodape .btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* ---------- 1. Banner (fundo preto) ---------- */
+.topo {
+    overflow: hidden;
+}
+
+.topo .wrap {
+    max-width: 1360px;
+}
+
+.topo .btn {
+    background: #1b2118;
+    color: #fbefdc;
+}
+
+.topo .btn:hover {
+    background: var(--acc);
+    color: #fff;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: .8fr 1.5fr;
+    align-items: center;
+    gap: 10px;
+    min-height: 600px;
+    padding-bottom: 30px;
+}
+
+.titulo h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.15;
+    margin: 0 0 20px;
+}
+
+.titulo p {
+    font-size: 1.15rem;
+    margin: 0 0 30px;
+    max-width: 28ch;
+    opacity: .92;
+}
+
+.banner {
+    width: 100%;
+    display: block;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ---------- 2. Nossa história (fundo verde claro) ---------- */
+.story {
+    padding: 80px 22px 90px;
+}
+
+.sobreNos {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+    gap: 50px;
+    align-items: center;
+}
+
+.tag {
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    color: var(--ink);
+}
+
+.story .tag {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.story .tag::after {
+    content: "";
+    width: 60px;
+    height: 1px;
+    background: var(--ink);
+    opacity: .35;
+}
+
+.story h2 {
+    font-size: clamp(2.2rem, 5vw, 3.3rem);
+    margin: 14px 0 20px;
+}
+
+.story p {
+    opacity: .85;
+    max-width: 40ch;
+    margin: 0 0 28px;
+    font-size: 1.05rem;
+}
+
+.polas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0;
+}
+
+.pola {
+    flex: 1;
+    aspect-ratio: 3 / 4;
+    margin: 0 -12px;
+    padding: 10px;
+    background: #fffaf0;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(60, 35, 10, .28);
+}
+
+.pola img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pola:nth-child(1) {
+    transform: rotate(-8deg);
+}
+
+.pola:nth-child(2) {
+    transform: rotate(3deg) scale(1.12);
+    z-index: 2;
+}
+
+.pola:nth-child(3) {
+    transform: rotate(7deg);
+}
+
+/* ---------- 3. Nossos sucos (fundo preto) ---------- */
+.explore {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    align-items: center;
+    padding: 70px 22px;
+}
+
+.opcoesSucos {
+    padding: 6px 34px 6px 0;
+    border-right: 1.5px solid var(--ink);
+}
+
+.opcoesTexto {
+    display: block;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: .12em;
+}
+
+.opcoesSucos h2 {
+    font-size: clamp(3rem, 6vw, 4.4rem);
+    margin: 4px 0 14px;
+}
+
+.opcoesSucos p {
+    font-size: 1.05rem;
+    margin: 0 0 20px;
+    max-width: 22ch;
+}
+
+.opcoesLista {
+    min-width: 0;
+    padding-left: 30px;
+}
+
+.setas {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.setas button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.setas button:hover {
+    background: var(--ink);
+    color: var(--fundo);
+}
+
+.cards {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 6px 0 10px;
+}
+
+.cards::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    position: relative;
+    flex: 0 0 205px;
+    height: 290px;
+    border-radius: 30px;
+    background: var(--cor);
+    overflow: hidden;
+    scroll-snap-align: start;
+    color: #2b1a14;
+    transition: transform .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 70px);
+    object-fit: cover;
+}
+
+.card span {
+    position: absolute;
+    left: 20px;
+    bottom: 22px;
+    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 1.25;
+}
+
+.card i {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    width: 50px;
+    height: 50px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    font-size: 1.3rem;
+}
+
+/* ---------- 4. Favoritos dos clientes (fundo verde claro) ---------- */
+.fav {
+    padding: 64px 0;
+}
+
+.fav .grid {
+    display: grid;
+    grid-template-columns: 240px repeat(4, 1fr);
+    gap: 22px;
+    align-items: center;
+}
+
+.fav h2 {
+    font-size: clamp(2.2rem, 5vw, 3.3rem);
+}
+
+.fav p {
+    opacity: .85;
+    margin: 12px 0 20px;
+}
+
+.fav .btn.light {
+    background: #1f2a1a;
+    color: #fbefdc;
+}
+
+.fav .btn.light:hover {
+    background: var(--acc);
+    color: #fff;
+}
+
+.item {
+    text-align: center;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(31, 42, 26, .12);
+    border-radius: 26px;
+    padding: 14px 14px 22px;
+}
+
+.item img {
+    width: 100%;
+    aspect-ratio: 1 / 1.1;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.item h3 {
+    font-size: 1.15rem;
+}
+
+.item small {
+    display: block;
+    opacity: .75;
+    margin: 2px 0 6px;
+}
+
+.price {
+    display: block;
+    font: 600 1.4rem 'Fraunces', serif;
+    margin: 0 0 12px;
+}
+
+/* ---------- 5. Contato (fundo preto) ---------- */
+.contato {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 90px 22px;
+}
+
+.contato-topo {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.contato-topo h2 {
+    font-size: clamp(2.2rem, 5vw, 3.3rem);
+    margin: 12px 0 10px;
+}
+
+.contato-topo p {
+    margin: 0;
+    opacity: .85;
+}
+
+.canais {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.canal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 34px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    transition: .2s;
+}
+
+.canal:hover {
+    transform: translateY(-5px);
+    border-color: var(--acc);
+}
+
+.canal-icone {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2.4rem;
+    background: rgba(251, 239, 220, .1);
+    margin-bottom: 10px;
+}
+
+.canal-icone.foto {
+    background: none;
+    border: 3px solid var(--acc);
+    padding: 3px;
+}
+
+.canal-icone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.canal h3 {
+    font-size: 1.5rem;
+}
+
+.canal small {
+    color: var(--muted);
+}
+
+.canal span {
+    margin-top: 8px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.canal:hover span {
+    color: var(--acc);
+}
+
+/* ---------- 6. Rodapé (fundo verde claro) ---------- */
+footer {
+    padding: 34px 0 26px;
+}
+
+.frow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.frow nav {
+    display: flex;
+    gap: 26px;
+    font-weight: 500;
+}
+
+.frow nav a:hover {
+    color: var(--acc);
+}
+
+.copy {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: .82rem;
+    color: var(--muted);
+}
+
+/* ---------- Celular e tablet ---------- */
+@media (max-width: 900px) {
+    html {
+        scroll-padding-top: 120px;
+    }
+
+    .menu .wrap {
+        grid-template-columns: 1fr auto;
+        gap: 8px 16px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .menu nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        gap: 22px;
+        font-size: .9rem;
+    }
+
+    .menu .hr .btn {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding-top: 10px;
+    }
+
+    .banner {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .sobreNos {
+        grid-template-columns: 1fr;
+    }
+
+    .pola {
+        margin: 0 -6px;
+        padding: 6px;
+    }
+
+    .explore {
+        grid-template-columns: 1fr;
+    }
+
+    .opcoesSucos {
+        border-right: 0;
+        padding: 0 0 24px;
+    }
+
+    .opcoesLista {
+        padding-left: 0;
+    }
+
+    .card {
+        flex-basis: 170px;
+        height: 250px;
+    }
+
+    .fav .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fav .grid > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .canais {
+        grid-template-columns: 1fr;
+    }
+
+    .contato {
+        padding: 70px 22px;
+    }
+
+    .frow {
+        justify-content: center;
+    }
+}
+
+/* ---------- Favoritos: cards iguais, em zigue-zague ---------- */
+.fav .grid {
+    align-items: stretch;
+    padding-block: 24px;
+}
+
+.fav .grid > div:first-child {
+    align-self: center;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+}
+
+.item .price {
+    margin-top: auto;
+}
+
+.item .btn {
+    align-self: center;
+}
+
+/* 1º e 3º sobem, 2º e 4º descem */
+.fav .item:nth-child(2),
+.fav .item:nth-child(4) {
+    transform: translateY(-18px);
+}
+
+.fav .item:nth-child(3),
+.fav .item:nth-child(5) {
+    transform: translateY(18px);
+}
+
+/* Se a foto do Instagram faltar, o texto não vaza do círculo */
+.canal-icone {
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    .fav .item:nth-child(2),
+    .fav .item:nth-child(4) {
+        transform: translateY(-10px);
+    }
+
+    .fav .item:nth-child(3),
+    .fav .item:nth-child(5) {
+        transform: translateY(10px);
+    }
+}
